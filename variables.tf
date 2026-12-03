@@ -48,3 +48,16 @@ variable "common_tags" {
     ManagedBy = "Terraform"
   }
 }
+
+variable "ssh_public_key" {
+  description = "SSH public key for Linux virtual machines"
+  type        = string
+  # Dummy key used for offline CI validation (overridden locally via terraform.tfvars)
+  default = "ssh-rsa AAAAB3NzaC1yc2EAAAADAQABAAABgQC7vbqajDhA+xL0+P3P8nJ7h2s9kF4mR1wQ8zX5vB2nM6pL9kJ3hG7fD4sA1qW2eR3tY4uI5oP6aS7dF8gH9jK0lZ1xC2vB3nM4qW5eR6tY7uI8oP9aS0dF1gH2jK3lZ4xC5vB6nM7qW8eR9tY0uI1oP2aS3dF4gH5jK6lZ7xC8vB9nM0qW1eR2tY3uI4oP5aS6dF7gH8jK9lZ0xC1vB2nM3qW4eR5tY6uI7oP8aS9dF0gH1jK2lZ3xC4vB5nM6qW7eR8tY9uI0oP1aS2dF3gH4jK5lZ6xC7vB8nM9qW0eR1tY2uI3oP4aS5dF6gH7jK8lZ9xC0vB1nM2qW3eR4tY5uI6oP7aS8dF9gH0jK1lZ2xC3vB4nM5qW6eR7tY8uI9oP0= ci-validation-dummy-key"
+}
+
+variable "admin_username" {
+  description = "Admin username for Linux virtual machines"
+  type        = string
+  default     = "azureuser"
+}

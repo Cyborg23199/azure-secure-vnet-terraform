@@ -4,6 +4,7 @@ resource "azurerm_network_security_group" "public" {
   resource_group_name = azurerm_resource_group.main.name
   tags                = var.common_tags
 
+  #trivy:ignore:AZU-0047 Public DMZ web server intentionally accepts inbound HTTP/HTTPS traffic from the Internet
   security_rule {
     name                       = "Allow-HTTP-Inbound"
     priority                   = 100

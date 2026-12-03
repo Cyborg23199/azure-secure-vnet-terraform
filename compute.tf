@@ -26,15 +26,15 @@ resource "azurerm_linux_virtual_machine" "dmz" {
   resource_group_name = azurerm_resource_group.main.name
   location            = azurerm_resource_group.main.location
   size                = "Standard_B2ats_v2"
-  admin_username      = "azureuser"
+  admin_username      = var.admin_username
   network_interface_ids = [
     azurerm_network_interface.dmz.id,
   ]
   tags = var.common_tags
 
   admin_ssh_key {
-    username   = "azureuser"
-    public_key = file("~/.ssh/id_rsa.pub")
+    username   = var.admin_username
+    public_key = var.ssh_public_key
   }
 
   # Install Nginx automatically on first boot to verify DMZ HTTP exposure
@@ -79,15 +79,15 @@ resource "azurerm_linux_virtual_machine" "private" {
   resource_group_name = azurerm_resource_group.main.name
   location            = azurerm_resource_group.main.location
   size                = "Standard_B2ats_v2"
-  admin_username      = "azureuser"
+  admin_username      = var.admin_username
   network_interface_ids = [
     azurerm_network_interface.private.id,
   ]
   tags = var.common_tags
 
   admin_ssh_key {
-    username   = "azureuser"
-    public_key = file("~/.ssh/id_rsa.pub")
+    username   = var.admin_username
+    public_key = var.ssh_public_key
   }
 
   os_disk {
