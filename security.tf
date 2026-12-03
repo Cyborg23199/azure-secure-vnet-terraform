@@ -4,7 +4,7 @@ resource "azurerm_network_security_group" "public" {
   resource_group_name = azurerm_resource_group.main.name
   tags                = var.common_tags
 
-  #trivy:ignore:AZU-0047 Public DMZ web server intentionally accepts inbound HTTP/HTTPS traffic from the Internet
+  #trivy:ignore:AZU-0047 Public DMZ web server intentionally accepts inbound HTTP traffic from the Internet
   security_rule {
     name                       = "Allow-HTTP-Inbound"
     priority                   = 100
@@ -13,6 +13,19 @@ resource "azurerm_network_security_group" "public" {
     protocol                   = "Tcp"
     source_port_range          = "*"
     destination_port_range     = "80"
+    source_address_prefix      = "Internet"
+    destination_address_prefix = "*"
+  }
+
+  #trivy:ignore:AZU-0047 Public DMZ web server intentionally accepts inbound HTTPS traffic from the Internet
+  security_rule {
+    name                       = "Allow-HTTPS-Inbound"
+    priority                   = 105
+    direction                  = "Inbound"
+    access                     = "Allow"
+    protocol                   = "Tcp"
+    source_port_range          = "*"
+    destination_port_range     = "443"
     source_address_prefix      = "Internet"
     destination_address_prefix = "*"
   }
