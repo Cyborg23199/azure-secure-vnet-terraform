@@ -12,6 +12,7 @@ resource "azurerm_network_security_group" "public" {
     protocol                   = "Tcp"
     source_port_range          = "*"
     destination_port_range     = "80"
+    #trivy:ignore:AZU-0047 Public DMZ web server intentionally accepts inbound HTTP/HTTPS traffic from the Internet
     source_address_prefix      = "Internet"
     destination_address_prefix = "*"
   }
