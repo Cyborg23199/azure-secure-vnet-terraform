@@ -112,6 +112,12 @@ resource "azurerm_linux_virtual_machine" "private" {
   ]
   tags = var.common_tags
 
+  # Workload identity for Key Vault / Storage access (no secrets on disk).
+  identity {
+    type         = "UserAssigned"
+    identity_ids = [azurerm_user_assigned_identity.app.id]
+  }
+
   admin_ssh_key {
     username   = var.admin_username
     public_key = var.ssh_public_key
