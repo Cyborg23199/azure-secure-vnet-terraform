@@ -24,6 +24,9 @@ resource "azurerm_subnet" "private" {
   resource_group_name  = azurerm_resource_group.main.name
   virtual_network_name = azurerm_virtual_network.main.name
   address_prefixes     = var.private_subnet_prefix
+
+  # No implicit Internet egress; If we need to for example update workload, we need to add a NAT Gateway
+  default_outbound_access_enabled = false
 }
 
 # Azure Bastion requires this exact subnet name and a minimum /26 prefix
@@ -32,4 +35,14 @@ resource "azurerm_subnet" "bastion" {
   resource_group_name  = azurerm_resource_group.main.name
   virtual_network_name = azurerm_virtual_network.main.name
   address_prefixes     = var.bastion_subnet_prefix
+}
+
+# Dedicated subnet for Private Endpoints.
+resource "azurerm_subnet" "private_endpoints" {
+  name                 = "snet-private-endpoints-01"
+  resource_group_name  = azurerm_resource_group.main.name
+  virtual_network_name = azurerm_virtual_network.main.name
+  address_prefixes     = var.private_endpoint_subnet_prefix
+
+  default_outbound_access_enabled = false
 }
