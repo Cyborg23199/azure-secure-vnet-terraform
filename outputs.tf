@@ -23,6 +23,31 @@ output "storage_account_name" {
   value       = azurerm_storage_account.main.name
 }
 
+output "storage_account_id" {
+  description = "ARM resource ID of the Storage Account"
+  value       = azurerm_storage_account.main.id
+}
+
+output "storage_container_id" {
+  description = "ARM resource ID of the private blob container"
+  value       = azurerm_storage_container.app_data.id
+}
+
+output "resource_group_name" {
+  description = "Name of the resource group"
+  value       = azurerm_resource_group.main.name
+}
+
+output "subscription_id" {
+  description = "Azure subscription ID"
+  value       = data.azurerm_client_config.current.subscription_id
+}
+
+output "deployer_object_id" {
+  description = "Object ID of the Terraform deployer identity"
+  value       = data.azurerm_client_config.current.object_id
+}
+
 output "storage_container_name" {
   description = "Private blob container used by the fictional application"
   value       = azurerm_storage_container.app_data.name
@@ -31,6 +56,11 @@ output "storage_container_name" {
 output "key_vault_name" {
   description = "Name of the Key Vault"
   value       = azurerm_key_vault.main.name
+}
+
+output "key_vault_id" {
+  description = "ARM resource ID of the Key Vault"
+  value       = azurerm_key_vault.main.id
 }
 
 output "key_vault_uri" {
