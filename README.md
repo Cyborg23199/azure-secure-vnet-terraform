@@ -140,6 +140,8 @@ the `10.0.4.0/27` subnet.
 The `Owner`/`Contributor` role is a control-plane role. It does not grant access
 to blob data or secret values; those require the data-plane roles above.
 
+Detailed IAM description and access tests: [`docs/iam.md`](docs/iam.md).
+
 ## Repository Structure
 
 ```text
@@ -160,6 +162,9 @@ to blob data or secret values; those require the data-plane roles above.
 ├── outputs.tf
 ├── terraform.tfvars.example
 ├── docs/security-design.md             # Security model and verification
+├── docs/iam.md                         # IAM model and access tests
+├── scripts/iam/verify-role-assignments.sh
+├── scripts/iam/private-vm-access-test.py
 └── README.md
 ```
 

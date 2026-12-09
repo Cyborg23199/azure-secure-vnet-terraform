@@ -38,6 +38,8 @@ private application VM.
 application only receives `Secrets User` so it cannot create, update or delete
 secrets.
 
+Access tests and least-privilege notes: [`docs/iam.md`](iam.md).
+
 ## Private Endpoints and DNS
 
 Private Endpoints give the Storage Account and Key Vault private IP addresses in

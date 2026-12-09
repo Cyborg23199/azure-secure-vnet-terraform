@@ -2,6 +2,8 @@
 *.tfstate
 *.tfstate.*
 *.tfplan
+__pycache__/
+*.pyc
 crash.log
 crash.*.log
 *.tfvars
