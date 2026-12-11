@@ -159,10 +159,12 @@ Detailed IAM description and access tests: [`docs/iam.md`](docs/iam.md).
 ├── storage.tf                          # Storage Account, container and RBAC
 ├── keyvault.tf                         # Key Vault, secret and RBAC
 ├── private_endpoints.tf                # Private Endpoints and Private DNS
+├── monitoring.tf                       # Log Analytics and diagnostic settings
 ├── outputs.tf
 ├── terraform.tfvars.example
 ├── docs/security-design.md             # Security model and verification
 ├── docs/iam.md                         # IAM model and access tests
+├── docs/monitoring.md                  # Log queries and verification
 ├── scripts/iam/verify-role-assignments.sh
 ├── scripts/iam/private-vm-access-test.py
 └── README.md
@@ -256,6 +258,15 @@ nslookup <key-vault-name>.vault.azure.net
 
 Both names should resolve to addresses in `10.0.4.0/27`, not public IPs.
 Detailed checks are in [`docs/security-design.md`](docs/security-design.md).
+
+## Monitoring
+
+Audit logs are sent to Log Analytics:
+
+- Key Vault `AuditEvent` for secret operations,
+- subscription Activity Log for control-plane changes.
+
+Queries, verification and cost notes: [`docs/monitoring.md`](docs/monitoring.md).
 
 ## Operational Notes
 

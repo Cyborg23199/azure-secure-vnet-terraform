@@ -63,6 +63,21 @@ output "key_vault_id" {
   value       = azurerm_key_vault.main.id
 }
 
+output "log_analytics_workspace_id" {
+  description = "ARM resource ID of the Log Analytics workspace"
+  value       = azurerm_log_analytics_workspace.main.id
+}
+
+output "log_analytics_workspace_customer_id" {
+  description = "Customer ID (GUID) used by the Log Analytics Query API"
+  value       = azurerm_log_analytics_workspace.main.workspace_id
+}
+
+output "log_analytics_workspace_name" {
+  description = "Name of the Log Analytics workspace"
+  value       = azurerm_log_analytics_workspace.main.name
+}
+
 output "key_vault_uri" {
   description = "URI of the Key Vault (not a secret)"
   value       = azurerm_key_vault.main.vault_uri
