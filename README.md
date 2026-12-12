@@ -32,6 +32,14 @@ flowchart LR
 
   ST[(Storage Account<br/>Entra ID only)]
   KV[(Key Vault<br/>RBAC + purge protection)]
+  NSG["NSGs<br/>public + private"]
+  SUB["Subscription<br/>Activity Log"]
+
+  subgraph OBS["Monitoring and governance"]
+    LOG[(Log Analytics Workspace)]
+    POL["Azure Policy<br/>MCSB audit"]
+    REP["Compliance report"]
+  end
 
   Internet -->|"80 / 443"| WEB
   Admin -->|"443"| BAS
@@ -40,8 +48,13 @@ flowchart LR
   WEB -->|"8080"| VM
   VM -.-> PES -.-> ST
   VM -.-> PEK -.-> KV
+  KV -.->|"AuditEvent"| LOG
+  NSG -.->|"Event / RuleCounter"| LOG
+  SUB -.->|"Activity Log"| LOG
   TF["Terraform / az login"] -->|"ARM control plane"| ST
   TF -->|"ARM + Key Vault data plane<br/>deployer IP allow-list"| KV
+  TF -->|"assigns"| POL
+  POL -.->|"findings"| REP
 ```
 
 ### Network Layout

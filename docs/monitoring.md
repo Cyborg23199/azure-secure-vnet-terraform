@@ -44,6 +44,7 @@ AzureDiagnostics
 | where ResourceProvider == "MICROSOFT.KEYVAULT"
 | where OperationName contains "Secret"
 | project TimeGenerated, Resource, OperationName, CallerIPAddress, ResultType
+| order by TimeGenerated desc
 | take 20
 ```
 
@@ -53,6 +54,7 @@ Activity Log query:
 AzureActivity
 | where CategoryValue in ("Administrative", "Security", "Policy", "Recommendation")
 | project TimeGenerated, OperationNameValue, ResourceGroup, Caller, ActivityStatusValue
+| order by TimeGenerated desc
 | take 20
 ```
 
@@ -63,6 +65,7 @@ AzureDiagnostics
 | where ResourceProvider == "MICROSOFT.NETWORK"
 | where Category in ("NetworkSecurityGroupEvent", "NetworkSecurityGroupRuleCounter")
 | project TimeGenerated, Resource, Category, OperationName, ResultType
+| order by TimeGenerated desc
 | take 20
 ```
 
@@ -108,6 +111,9 @@ Check the diagnostic settings in the portal:
 - public and private NSG → **Diagnostic settings**,
 - Subscription → **Diagnostic settings**.
 
+The workspace's own **Diagnostic settings** page configures the workspace itself,
+not the sources that send data to it. Source settings live on each resource.
+
 Generate a Key Vault audit event:
 
 ```bash
@@ -122,7 +128,7 @@ Wait a few minutes for ingestion, then query the workspace:
 ```bash
 az monitor log-analytics query \
   --workspace "$(terraform output -raw log_analytics_workspace_customer_id)" \
-  --analytics-query "AzureDiagnostics | where ResourceProvider == 'MICROSOFT.KEYVAULT' | where OperationName contains 'Secret' | project TimeGenerated, Resource, OperationName, CallerIPAddress, ResultType | take 20" \
+  --analytics-query "AzureDiagnostics | where ResourceProvider == 'MICROSOFT.KEYVAULT' | where OperationName contains 'Secret' | project TimeGenerated, Resource, OperationName, CallerIPAddress, ResultType | order by TimeGenerated desc | take 20" \
   -o table
 ```
 
@@ -131,7 +137,7 @@ Activity Log query:
 ```bash
 az monitor log-analytics query \
   --workspace "$(terraform output -raw log_analytics_workspace_customer_id)" \
-  --analytics-query "AzureActivity | where CategoryValue in ('Administrative','Security','Policy','Recommendation') | project TimeGenerated, OperationNameValue, ResourceGroup, Caller, ActivityStatusValue | take 20" \
+  --analytics-query "AzureActivity | where CategoryValue in ('Administrative','Security','Policy','Recommendation') | project TimeGenerated, OperationNameValue, ResourceGroup, Caller, ActivityStatusValue | order by TimeGenerated desc | take 20" \
   -o table
 ```
 
@@ -174,8 +180,9 @@ The default output is:
 reports/policy-compliance.md
 ```
 
-It lists non-compliant resources, policy names, actions and policy references.
-Policy evaluation can take up to 30 minutes after the first assignment.
+It lists non-compliant resources, policy reference IDs, actions and policy
+definition IDs. Policy evaluation can take up to 30 minutes after the first
+assignment.
 
 ### Accepted Risks
 

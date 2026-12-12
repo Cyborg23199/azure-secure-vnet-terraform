@@ -15,8 +15,8 @@ mkdir -p "$(dirname "$OUTPUT")"
 az policy state list \
   --resource-group "$RESOURCE_GROUP" \
   --filter "ComplianceState eq 'NonCompliant'" \
-  --query "[].{resource:resourceId,policy:policyDefinitionName,action:policyDefinitionAction,reference:policyDefinitionReferenceId}" \
-  -o tsv > "$TMP"
+  --query "[].{resource:resourceId,policy:policyDefinitionReferenceId,action:policyDefinitionAction,definition:policyDefinitionName}" \
+  -o tsv | sort -u > "$TMP"
 
 {
   echo "# Policy compliance report"
@@ -25,10 +25,10 @@ az policy state list \
   echo "- Resource group: \`$RESOURCE_GROUP\`"
   echo
   if [[ -s "$TMP" ]]; then
-    echo "| Resource | Policy | Action | Reference |"
+    echo "| Resource | Policy | Action | Definition ID |"
     echo "|---|---|---|---|"
-    while IFS=$'\t' read -r resource policy action reference; do
-      echo "| \`$resource\` | $policy | $action | $reference |"
+    while IFS=$'\t' read -r resource policy action definition; do
+      echo "| \`$resource\` | $policy | $action | $definition |"
     done < "$TMP"
     echo
     echo "Open Azure Policy -> Compliance for remediation guidance."
