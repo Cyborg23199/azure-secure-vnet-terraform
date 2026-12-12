@@ -160,13 +160,15 @@ Detailed IAM description and access tests: [`docs/iam.md`](docs/iam.md).
 ├── keyvault.tf                         # Key Vault, secret and RBAC
 ├── private_endpoints.tf                # Private Endpoints and Private DNS
 ├── monitoring.tf                       # Log Analytics and diagnostic settings
+├── governance.tf                       # Audit policy assignment
 ├── outputs.tf
 ├── terraform.tfvars.example
 ├── docs/security-design.md             # Security model and verification
 ├── docs/iam.md                         # IAM model and access tests
-├── docs/monitoring.md                  # Log queries and verification
+├── docs/monitoring.md                  # Logs, policy and verification
 ├── scripts/iam/verify-role-assignments.sh
 ├── scripts/iam/private-vm-access-test.py
+├── scripts/audit/export-policy-compliance.sh
 └── README.md
 ```
 
@@ -264,9 +266,17 @@ Detailed checks are in [`docs/security-design.md`](docs/security-design.md).
 Audit logs are sent to Log Analytics:
 
 - Key Vault `AuditEvent` for secret operations,
+- NSG event and rule-counter logs,
 - subscription Activity Log for control-plane changes.
 
 Queries, verification and cost notes: [`docs/monitoring.md`](docs/monitoring.md).
+
+The resource group also has an audit-only Microsoft cloud security benchmark
+assignment. The compliance report is generated with:
+
+```bash
+./scripts/audit/export-policy-compliance.sh
+```
 
 ## Operational Notes
 
