@@ -44,3 +44,31 @@ resource "azurerm_monitor_diagnostic_setting" "activity_log" {
     category = "Recommendation"
   }
 }
+
+resource "azurerm_monitor_diagnostic_setting" "nsg_public" {
+  name                       = "diag-nsg-public"
+  target_resource_id         = azurerm_network_security_group.public.id
+  log_analytics_workspace_id = azurerm_log_analytics_workspace.main.id
+
+  enabled_log {
+    category = "NetworkSecurityGroupEvent"
+  }
+
+  enabled_log {
+    category = "NetworkSecurityGroupRuleCounter"
+  }
+}
+
+resource "azurerm_monitor_diagnostic_setting" "nsg_private" {
+  name                       = "diag-nsg-private"
+  target_resource_id         = azurerm_network_security_group.private.id
+  log_analytics_workspace_id = azurerm_log_analytics_workspace.main.id
+
+  enabled_log {
+    category = "NetworkSecurityGroupEvent"
+  }
+
+  enabled_log {
+    category = "NetworkSecurityGroupRuleCounter"
+  }
+}
