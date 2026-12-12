@@ -78,6 +78,11 @@ output "log_analytics_workspace_name" {
   value       = azurerm_log_analytics_workspace.main.name
 }
 
+output "policy_assignment_id" {
+  description = "Resource ID of the Microsoft cloud security benchmark assignment"
+  value       = azurerm_resource_group_policy_assignment.mcsb.id
+}
+
 output "key_vault_uri" {
   description = "URI of the Key Vault (not a secret)"
   value       = azurerm_key_vault.main.vault_uri
